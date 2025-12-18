@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registro de Datos Personales</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        table {
+            background-color: white;
+            width: 550px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        td {
+            padding: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 5px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .label {
+            font-weight: bold;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .icono {
+            text-align: center;
+            font-size: 100px;
+            padding: 20px;
+            animation: aparecer 0.5s ease-in;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .resultado-table {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            animation: deslizar 0.6s ease-out;
+        }
+
+        @keyframes deslizar {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-row {
+            background-color: white;
+            margin: 8px 0;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .info-label {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .info-value {
+            color: #333;
+            font-size: 16px;
+        }
+
+        .titulo-resultado {
+            color: #667eea;
+            text-align: center;
+            font-size: 28px;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .emoji {
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <table>
+            <tr>
+                <td colspan="2">
+                    <h1><span class="emoji">📋</span> Registro de Datos Personales</h1>
+                </td>
+            </tr>
+            <form name="formulario" onsubmit="mostrarDatos(); return false;">
+                <tr>
+                    <td class="label">Nombre Completo:</td>
+                    <td><input type="text" name="nombre" placeholder="Ingrese su nombre completo" required></td>
+                </tr>
+                <tr>
+                    <td class="label">Fecha de Nacimiento:</td>
+                    <td><input type="date" name="fecha" required></td>
+                </tr>
+                <tr>
+                    <td class="label">Sexo:</td>
+                    <td>
+                        <select name="sexo" required>
+                            <option value="">Seleccione una opción...</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="femenino">Femenino</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Tipo de Sangre:</td>
+                    <td>
+                        <select name="tipoSangre" required>
+                            <option value="">Seleccione su tipo...</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Estatura (pulgadas):</td>
+                    <td><input type="number" name="estatura" step="0.1" placeholder="Ejemplo: 65.5" required></td>
+                </tr>
+                <tr>
+                    <td class="label">Peso (kilogramos):</td>
+                    <td><input type="number" name="peso" step="0.1" placeholder="Ejemplo: 70.5" required></td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <button type="submit">✨ Enviar Datos</button>
+                    </td>
+                </tr>
+            </form>
+        </table>
+    </center>
+
+    <script>
+        function mostrarDatos() {
+            var f = document.formulario;
+            
+            var nombre = f.nombre.value;
+            var fecha = f.fecha.value;
+            var sexo = f.sexo.value;
+            var tipoSangre = f.tipoSangre.value;
+            var estaturaPulg = parseFloat(f.estatura.value);
+            var pesoKg = parseFloat(f.peso.value);
+            
+            var estaturaCm = estaturaPulg * 2.54;
+            var pesoLb = pesoKg * 2.20462;
+            
+            var hora = new Date().getHours();
+            var saludo;
+            var emojiSaludo;
+            if (hora < 12) {
+                saludo = "Buenos días";
+                emojiSaludo = "🌅";
+            } else if (hora < 18) {
+                saludo = "Buenas tardes";
+                emojiSaludo = "☀️";
+            } else {
+                saludo = "Buenas noches";
+                emojiSaludo = "🌙";
+            }
+            
+            var icono;
+            if (sexo == "masculino") {
+                icono = "👨";
+            } else {
+                icono = "👩";
+            }
+            
+            document.write("<body style='font-family:Arial; background:linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height:100vh; padding:40px 20px; margin:0;'>");
+            document.write("<center>");
+            document.write("<table class='resultado-table' style='background:linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); width:600px; padding:40px; border-radius:20px; box-shadow:0 20px 60px rgba(0,0,0,0.3);'>");
+            
+            document.write("<tr><td colspan='2'><h2 class='titulo-resultado' style='color:#667eea; text-align:center; font-size:32px; margin:20px 0;'>" + emojiSaludo + " " + saludo + ", " + nombre + "!</h2></td></tr>");
+            
+            document.write("<tr><td colspan='2' class='icono' style='text-align:center; font-size:100px; padding:20px;'>" + icono + "</td></tr>");
+            
+            document.write("<tr><td colspan='2' style='padding:10px;'><div class='info-row' style='background-color:white; margin:8px 0; padding:15px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1);'><span class='info-label' style='color:#667eea; font-weight:bold; font-size:15px;'>📅 Fecha de Nacimiento:</span> <span class='info-value' style='color:#333; font-size:16px;'>" + fecha + "</span></div></td></tr>");
+            
+            document.write("<tr><td colspan='2' style='padding:10px;'><div class='info-row' style='background-color:white; margin:8px 0; padding:15px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1);'><span class='info-label' style='color:#667eea; font-weight:bold; font-size:15px;'>👤 Sexo:</span> <span class='info-value' style='color:#333; font-size:16px;'>" + sexo.charAt(0).toUpperCase() + sexo.slice(1) + "</span></div></td></tr>");
+            
+            document.write("<tr><td colspan='2' style='padding:10px;'><div class='info-row' style='background-color:white; margin:8px 0; padding:15px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1);'><span class='info-label' style='color:#667eea; font-weight:bold; font-size:15px;'>🩸 Tipo de Sangre:</span> <span class='info-value' style='color:#333; font-size:16px;'>" + tipoSangre + "</span></div></td></tr>");
+            
+            document.write("<tr><td colspan='2' style='padding:10px;'><div class='info-row' style='background-color:white; margin:8px 0; padding:15px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1);'><span class='info-label' style='color:#667eea; font-weight:bold; font-size:15px;'>📏 Estatura:</span> <span class='info-value' style='color:#333; font-size:16px;'>" + estaturaCm.toFixed(2) + " cm</span></div></td></tr>");
+            
+            document.write("<tr><td colspan='2' style='padding:10px;'><div class='info-row' style='background-color:white; margin:8px 0; padding:15px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1);'><span class='info-label' style='color:#667eea; font-weight:bold; font-size:15px;'>⚖️ Peso:</span> <span class='info-value' style='color:#333; font-size:16px;'>" + pesoLb.toFixed(2) + " libras</span></div></td></tr>");
+            
+            document.write("</table>");
+            document.write("</center>");
+            document.write("</body>");
+        }
+    </script>
+</body>
+</html>
